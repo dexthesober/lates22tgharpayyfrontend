@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body {
+    background: #0d0f14;
+    color: #e8eaf0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #13161d; }
+  ::-webkit-scrollbar-thumb { background: #343a4f; border-radius: 3px; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-semibold px-4 py-2 rounded-lg text-sm
+           hover:bg-primary-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-bg-3 text-[#9197ad] border border-border font-semibold px-4 py-2 rounded-lg text-sm
+           hover:bg-bg-4 transition-colors;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-[#9197ad] font-medium px-3 py-1.5 rounded-lg text-sm
+           hover:bg-bg-3 hover:text-white transition-colors;
+  }
+  .card {
+    @apply bg-bg-2 border border-border rounded-xl p-5;
+  }
+  .input {
+    @apply bg-bg-3 border border-border rounded-lg text-white px-3 py-2 text-sm
+           focus:outline-none focus:border-primary w-full font-sans;
+  }
+  .input.error {
+    @apply border-red-500;
+  }
+  .select {
+    @apply bg-bg-2 border border-border rounded-lg text-white px-3 py-2 text-sm
+           focus:outline-none focus:border-primary cursor-pointer;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .page-title {
+    @apply text-2xl font-extrabold text-white font-display tracking-tight;
+  }
+  .page-sub {
+    @apply text-sm text-[#5c6275] mt-0.5;
+  }
+  .table-th {
+    @apply px-4 py-3 text-left text-[10px] font-bold text-[#5c6275] uppercase tracking-widest
+           bg-bg-3 border-b border-border whitespace-nowrap;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm border-b border-border;
+  }
+}
